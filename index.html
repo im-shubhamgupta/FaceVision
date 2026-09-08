@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Face Crop Tool</title>
+
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- =====================================================
+             APPLICATION HEADER
+        ====================================================== -->
+
+        <header class="app-header">
+
+            <div>
+
+                <h1>Face Crop Tool</h1>
+
+                <p>
+                    Upload an image to analyze its details and prepare it
+                    for face detection.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             UPLOAD SECTION
+        ====================================================== -->
+
+        <section
+            class="upload-section"
+            id="uploadSection"
+        >
+
+            <div
+                class="upload-zone"
+                id="uploadZone"
+            >
+
+                <div class="upload-content">
+
+                    <div class="upload-icon">
+
+                        📷
+
+                    </div>
+
+                    <h2>
+                        Upload an Image
+                    </h2>
+
+                    <p>
+                        Drag and drop your image here
+                    </p>
+
+                    <span class="upload-or">
+
+                        OR
+
+                    </span>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="browseButton"
+                    >
+
+                        Browse Image
+
+                    </button>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <p class="upload-support-text">
+
+                        Supported formats:
+                        JPG, PNG, WEBP
+
+                        <br>
+
+                        Maximum file size:
+                        10 MB
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ERROR MESSAGE
+        ====================================================== -->
+
+        <div
+            class="message message-error"
+            id="errorMessage"
+            hidden
+        ></div>
+
+
+        <!-- =====================================================
+             IMAGE RESULT SECTION
+        ====================================================== -->
+
+        <section
+            class="image-result-section"
+            id="imageResultSection"
+            hidden
+        >
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Image Analysis
+                    </h2>
+
+                    <p>
+                        Uploaded image information and preview.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="resetButton"
+                >
+
+                    Upload Another Image
+
+                </button>
+
+            </div>
+
+
+            <div class="analysis-grid">
+
+
+                <!-- =================================================
+                     IMAGE DETAILS
+                ================================================== -->
+
+                <div class="card image-details-card">
+
+                    <h3>
+                        Image Details
+                    </h3>
+
+
+                    <div class="details-list">
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                File Name
+                            </span>
+
+                            <strong id="imageName">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                File Size
+                            </span>
+
+                            <strong id="imageSize">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                File Type
+                            </span>
+
+                            <strong id="imageType">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                Width
+                            </span>
+
+                            <strong id="imageWidth">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                Height
+                            </span>
+
+                            <strong id="imageHeight">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                Resolution
+                            </span>
+
+                            <strong id="imageResolution">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                Aspect Ratio
+                            </span>
+
+                            <strong id="imageAspectRatio">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>
+                                Orientation
+                            </span>
+
+                            <strong id="imageOrientation">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     IMAGE PREVIEW
+                ================================================== -->
+
+                <div class="card image-preview-card">
+
+                    <h3>
+                        Original Image Preview
+                    </h3>
+
+
+                    <div class="image-preview-wrapper">
+
+                        <img
+                            id="imagePreview"
+                            alt="Uploaded image preview"
+                        >
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =====================================================
+                 NEXT STEP PLACEHOLDER
+            ====================================================== -->
+
+            <div class="next-step-card">
+
+                <div>
+
+                    <h3>
+                        Next Step: Face Detection
+                    </h3>
+
+                    <p>
+                        Your image is ready for face detection.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="detectFaceButton"
+                    disabled
+                >
+
+                    Detect Face
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="assets/js/config.js"></script>
+
+    <script src="assets/js/app.js"></script>
+
+</body>
+
+</html>
