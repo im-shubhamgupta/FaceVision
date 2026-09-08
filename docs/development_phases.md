@@ -177,3 +177,33 @@ Recommended Development Plan
     ✅ Image resolution
     ✅ Aspect ratio
     ✅ Image orientation
+
+
+## Phase 2 scope
+
+    assets/js/
+    │
+    ├── config.js
+    ├── FaceDetector.js
+    └── app.js
+
+
+
+
+
+
+<!-- index.html
+    │
+    │ type="module"
+    ▼
+app.js
+    │
+    ├──────────────► config.js
+    │                   │
+    │                   └── export APP_CONFIG
+    │
+    └──────────────► FaceDetector.js
+                        │
+                        ├── config.js
+                        │
+                        └── MediaPipe CDN -->

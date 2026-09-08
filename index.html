@@ -293,26 +293,58 @@
                      IMAGE PREVIEW
                 ================================================== -->
 
-                <div class="card image-preview-card">
+                <!-- <div class="card image-preview-card">
 
                     <h3>
                         Original Image Preview
                     </h3>
-
-
                     <div class="image-preview-wrapper">
 
                         <img
                             id="imagePreview"
                             alt="Uploaded image preview"
                         >
+                    </div>
+                </div> -->
+                <div class="image-preview-wrapper" id="imagePreviewWrapper">
+                    <div class="image-stage"  id="imageStage" >
+                        <img id="imagePreview" alt="Uploaded image preview">
+                        <div
+                            class="face-overlay"
+                            id="faceOverlay"
+                        ></div>
+
+                    </div>
+                    <!-- Face Detection Loading -->
+                    <div class="face-loading" id="faceLoading" hidden >
+                        <div class="loading-spinner"></div>
+                        <span
+                            id="faceLoadingText"
+                        >
+                            Preparing face detection...
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+
+            <section class="face-result-card" id="faceResultCard" hidden>
+                <div class="face-result-header">
+                    <div>
+                        <h3>
+                            Face Detection Result
+                        </h3>
+                        <p
+                            id="faceDetectionSummary"
+                        >
+                            No detection performed yet.
+                        </p>
 
                     </div>
 
                 </div>
-
-
-            </div>
+                <div class="face-list" id="faceList"></div>
+        </section>
 
 
             <!-- =====================================================
@@ -351,9 +383,10 @@
     </main>
 
 
-    <script src="assets/js/config.js"></script>
+    <!-- <script src="assets/js/config.js"></script>
+    <script src="assets/js/app.js"></script> -->
 
-    <script src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
 
 </body>
 
