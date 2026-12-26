@@ -1,4 +1,9 @@
-Recommended Development Plan
+Recommended Development Plan:
+
+# Face API github.io
+https://github.com/justadudewhohacks/face-api.js?utm_source=chatgpt.com
+
+https://fengyuanchen.github.io/cropperjs/playground.html     ## Crop html
 
 ## Phase 1 — Project Foundation
 
@@ -186,6 +191,54 @@ Recommended Development Plan
     ├── config.js
     ├── FaceDetector.js
     └── app.js
+
+    
+## Phase 3 
+
+    Phase 3 goal
+
+    After this implementation, your flow will be:
+
+    Upload Image
+        ↓
+    MediaPipe detects faces
+        ↓
+    Select a face
+        ↓
+    Click "Auto Crop"
+        ↓
+    Smart Crop Engine calculates:
+        - crop X
+        - crop Y
+        - crop width
+        - crop height
+        - aspect ratio
+        ↓
+    Crop area appears over image
+        ↓
+    Crop information is displayed
+
+    1. Final project structure:-----------------
+
+    Your project should now look like this:
+
+    Face-deduction-tool/
+    │
+    ├── index.html
+    │
+    ├── assets/
+    │   ├── css/
+    │   │   └── style.css
+    │   │
+    │   └── js/
+    │       ├── config.js
+    │       ├── FaceDetector.js
+    │       ├── SmartCropEngine.js   <-- NEW FILE
+    │       └── app.js
+    │
+    └── docs/
+        ├── DEVELOPMENT_GUIDE.md
+        └── FEATURES.md
 
 
 

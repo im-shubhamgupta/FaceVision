@@ -10,371 +10,715 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Face Crop Tool</title>
+    <title>FaceVision - Face Detection & Smart Crop</title>
 
     <link
         rel="stylesheet"
         href="assets/css/style.css"
+    >
+     <!-- Phase 4: Cropper.js CSS -->
+    <!-- integrity: browser rejects the file if the CDN copy is changed -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css"
+        integrity="sha384-6LFfkTKLRlzFtgx8xsWyBdKGpcMMQTkv+dB7rAbugeJAu1Ym2q1Aji1cjHBG12Xh"
+        crossorigin="anonymous"
     >
 
 </head>
 
 <body>
 
-    <main class="app-container">
+<div class="app-container">
 
-        <!-- =====================================================
-             APPLICATION HEADER
-        ====================================================== -->
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
 
-        <header class="app-header">
+    <header class="app-header">
 
-            <div>
+        <div>
 
-                <h1>Face Crop Tool</h1>
+            <h1>FaceVision</h1>
 
-                <p>
-                    Upload an image to analyze its details and prepare it
-                    for face detection.
-                </p>
+            <p>
+                Face Detection & Smart Crop Tool
+            </p>
 
-            </div>
+        </div>
 
-        </header>
+    </header>
 
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+
+    <main class="app-main">
 
         <!-- =====================================================
              UPLOAD SECTION
         ====================================================== -->
 
-        <section
-            class="upload-section"
-            id="uploadSection"
-        >
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>Upload Image</h2>
+
+                <p>
+                    Upload a JPG, PNG or WEBP image.
+                </p>
+
+            </div>
+
 
             <div
-                class="upload-zone"
-                id="uploadZone"
+                id="dropZone"
+                class="drop-zone"
             >
 
-                <div class="upload-content">
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <div class="drop-zone-content">
 
                     <div class="upload-icon">
-
-                        📷
-
+                        ↑
                     </div>
 
-                    <h2>
-                        Upload an Image
-                    </h2>
+                    <h3>
+                        Drag & Drop your image
+                    </h3>
 
                     <p>
-                        Drag and drop your image here
+                        or
                     </p>
-
-                    <span class="upload-or">
-
-                        OR
-
-                    </span>
 
                     <button
                         type="button"
-                        class="primary-button"
                         id="browseButton"
+                        class="button button-primary"
                     >
-
                         Browse Image
-
                     </button>
 
-                    <input
-                        type="file"
-                        id="imageInput"
-                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                        hidden
-                    >
-
-                    <p class="upload-support-text">
-
-                        Supported formats:
-                        JPG, PNG, WEBP
-
-                        <br>
-
-                        Maximum file size:
-                        10 MB
-
-                    </p>
+                    <small>
+                        JPG, PNG, WEBP · Maximum 10 MB
+                    </small>
 
                 </div>
 
             </div>
 
+            <div
+                id="errorMessage"
+                class="message message-error"
+                hidden
+            ></div>
+
         </section>
 
 
         <!-- =====================================================
-             ERROR MESSAGE
-        ====================================================== -->
-
-        <div
-            class="message message-error"
-            id="errorMessage"
-            hidden
-        ></div>
-
-
-        <!-- =====================================================
-             IMAGE RESULT SECTION
+             IMAGE + METADATA SECTION
         ====================================================== -->
 
         <section
-            class="image-result-section"
-            id="imageResultSection"
+            id="imageSection"
+            class="card"
             hidden
         >
 
             <div class="section-header">
 
-                <div>
-
-                    <h2>
-                        Image Analysis
-                    </h2>
-
-                    <p>
-                        Uploaded image information and preview.
-                    </p>
-
-                </div>
-
-                <button
-                    type="button"
-                    class="secondary-button"
-                    id="resetButton"
-                >
-
-                    Upload Another Image
-
-                </button>
+                <h2>Image Preview</h2>
 
             </div>
 
 
-            <div class="analysis-grid">
+            <div class="image-layout">
 
 
-                <!-- =================================================
-                     IMAGE DETAILS
-                ================================================== -->
+                <!-- =============================================
+                     IMAGE STAGE
+                ============================================== -->
 
-                <div class="card image-details-card">
+                <div class="image-preview-wrapper">
 
-                    <h3>
-                        Image Details
-                    </h3>
-
-
-                    <div class="details-list">
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                File Name
-                            </span>
-
-                            <strong id="imageName">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                File Size
-                            </span>
-
-                            <strong id="imageSize">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                File Type
-                            </span>
-
-                            <strong id="imageType">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                Width
-                            </span>
-
-                            <strong id="imageWidth">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                Height
-                            </span>
-
-                            <strong id="imageHeight">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                Resolution
-                            </span>
-
-                            <strong id="imageResolution">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                Aspect Ratio
-                            </span>
-
-                            <strong id="imageAspectRatio">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                        <div class="detail-item">
-
-                            <span>
-                                Orientation
-                            </span>
-
-                            <strong id="imageOrientation">
-                                -
-                            </strong>
-
-                        </div>
-
-
-                    </div>
-
-                </div>
-
-
-                <!-- =================================================
-                     IMAGE PREVIEW
-                ================================================== -->
-
-                <!-- <div class="card image-preview-card">
-
-                    <h3>
-                        Original Image Preview
-                    </h3>
-                    <div class="image-preview-wrapper">
+                    <div
+                        id="imageStage"
+                        class="image-stage"
+                    >
 
                         <img
                             id="imagePreview"
+                            src=""
                             alt="Uploaded image preview"
                         >
-                    </div>
-                </div> -->
-                <div class="image-preview-wrapper" id="imagePreviewWrapper">
-                    <div class="image-stage"  id="imageStage" >
-                        <img id="imagePreview" alt="Uploaded image preview">
+
+
+                        <!-- =====================================
+                             FACE BOXES
+                        ====================================== -->
+
                         <div
-                            class="face-overlay"
                             id="faceOverlay"
+                            class="face-overlay"
+                        ></div>
+
+
+                        <!-- =====================================
+                             SMART CROP BOX
+                        ====================================== -->
+
+                        <div
+                            id="cropOverlay"
+                            class="crop-overlay"
+                            hidden
+                        >
+
+                            <div class="crop-overlay-label">
+                                Smart Crop
+                            </div>
+
+                        </div>
+
+
+                        <!-- =====================================
+                             FACE DETECTION LOADING
+                        ====================================== -->
+
+                        <div
+                            id="faceLoading"
+                            class="face-loading"
+                            hidden
+                        >
+
+                            <div class="loader"></div>
+
+                            <span id="faceLoadingText">
+                                Preparing face detection...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     IMAGE INFORMATION
+                ============================================== -->
+
+                <div class="image-info">
+
+                    <h3>Image Information</h3>
+
+                    <div class="metadata-grid">
+
+                        <div class="metadata-item">
+
+                            <span class="metadata-label">
+                                File Name
+                            </span>
+
+                            <strong id="metaFileName">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metadata-item">
+
+                            <span class="metadata-label">
+                                File Size
+                            </span>
+
+                            <strong id="metaFileSize">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metadata-item">
+
+                            <span class="metadata-label">
+                                MIME Type
+                            </span>
+
+                            <strong id="metaMimeType">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metadata-item">
+
+                            <span class="metadata-label">
+                                Resolution
+                            </span>
+
+                            <strong id="metaResolution">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metadata-item">
+
+                            <span class="metadata-label">
+                                Aspect Ratio
+                            </span>
+
+                            <strong id="metaAspectRatio">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metadata-item">
+
+                            <span class="metadata-label">
+                                Orientation
+                            </span>
+
+                            <strong id="metaOrientation">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         DETECTION BUTTON
+                    ========================================== -->
+
+                    <button
+                        type="button"
+                        id="detectFaceButton"
+                        class="button button-primary button-full"
+                    >
+                        Detect Faces
+                    </button>
+
+
+                    <!-- =========================================
+                         FACE DETECTION RESULT
+                    ========================================== -->
+
+                    <div
+                        id="faceResult"
+                        class="face-result"
+                        hidden
+                    >
+
+                        <div class="result-header">
+
+                            <h3>
+                                Face Detection
+                            </h3>
+
+                            <span
+                                id="faceCount"
+                                class="result-badge"
+                            >
+                                0 faces
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="faceList"
+                            class="face-list"
                         ></div>
 
                     </div>
-                    <!-- Face Detection Loading -->
-                    <div class="face-loading" id="faceLoading" hidden >
-                        <div class="loading-spinner"></div>
-                        <span
-                            id="faceLoadingText"
+
+
+                    <!-- =========================================
+                         SMART CROP SETTINGS
+                    ========================================== -->
+
+                    <div
+                        id="smartCropSettings"
+                        class="smart-crop-settings"
+                        hidden
+                    >
+
+                        <div class="result-header">
+
+                            <h3>
+                                Smart Crop
+                            </h3>
+
+                            <span
+                                id="cropStatus"
+                                class="result-badge"
+                            >
+                                Ready
+                            </span>
+
+                        </div>
+
+
+                        <div class="crop-settings-grid">
+
+                            <div class="setting-item">
+
+                                <label for="cropOutputWidth">
+                                    Output Width
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="cropOutputWidth"
+                                    min="100"
+                                    max="4000"
+                                    value="400"
+                                >
+
+                            </div>
+
+
+                            <div class="setting-item">
+
+                                <label for="cropOutputHeight">
+                                    Output Height
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="cropOutputHeight"
+                                    min="100"
+                                    max="4000"
+                                    value="500"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="crop-aspect-info">
+
+                            Target Aspect Ratio:
+
+                            <strong id="cropTargetAspectRatio">
+                                0.80
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="autoCropButton"
+                            class="button button-success button-full"
+                            disabled
                         >
-                            Preparing face detection...
-                        </span>
+                            Auto Crop Selected Face
+                        </button>
+
+
+                        <!-- =====================================
+                             CROP INFORMATION
+                        ====================================== -->
+
+                        <div
+                            id="cropInformation"
+                            class="crop-information"
+                            hidden
+                        >
+
+                            <h4>
+                                Crop Coordinates
+                            </h4>
+
+                            <div class="crop-info-grid">
+
+                                <div>
+                                    <span>X</span>
+                                    <strong id="cropX">-</strong>
+                                </div>
+
+                                <div>
+                                    <span>Y</span>
+                                    <strong id="cropY">-</strong>
+                                </div>
+
+                                <div>
+                                    <span>Width</span>
+                                    <strong id="cropWidth">-</strong>
+                                </div>
+
+                                <div>
+                                    <span>Height</span>
+                                    <strong id="cropHeight">-</strong>
+                                </div>
+
+                                <div>
+                                    <span>Aspect Ratio</span>
+                                    <strong id="cropAspectRatio">-</strong>
+                                </div>
+
+                            </div>
+
+                            <!-- Shown when crop is smaller than output (upscaled = blurry) -->
+                            <div
+                                id="cropQualityWarning"
+                                class="message message-warning"
+                                hidden
+                            ></div>
+
+                        </div>
+                        <!-- =====================================================
+                            PHASE 4: MANUAL CROP CONTROLS
+                        ====================================================== -->
+                        <div
+                            id="manualCropControls"
+                            class="manual-crop-controls"
+                            hidden
+                        >
+
+                            <h4>
+                                Manual Crop Adjustment
+                            </h4>
+
+                            <p>
+                                Drag or resize the crop area to adjust the selected face.
+                            </p>
+
+                            <div class="manual-crop-button-grid">
+
+                                <button
+                                    type="button"
+                                    id="enableManualCropButton"
+                                    class="button button-primary button-full"
+                                >
+                                    Enable Manual Crop
+                                </button>
+
+                                <button type="button" id="resetManualCropButton" class="button button-secondary button-full">
+                                    Reset Manual Crop
+                                </button>
+
+                            </div>
+
+                            <div
+                                id="manualCropStatus"
+                                class="crop-aspect-info"
+                            >
+                                Manual crop is not enabled.
+                            </div>
+
+                        </div>
+
+                        <!-- =====================================================
+                                PHASE 5: IMAGE EXPORT
+                            ====================================================== -->
+
+                            <div
+                                id="imageExportSection"
+                                class="image-export-section"
+                                hidden
+                            >
+
+                                <div class="result-header">
+
+                                    <h3>
+                                        Final Image
+                                    </h3>
+
+                                    <span
+                                        id="exportStatus"
+                                        class="result-badge"
+                                    >
+                                        Ready
+                                    </span>
+
+                                </div>
+
+
+                                <!-- =================================================
+                                    FINAL IMAGE PREVIEW
+                                ================================================== -->
+
+                                <div
+                                    id="exportPreviewWrapper"
+                                    class="export-preview-wrapper"
+                                    hidden
+                                >
+
+                                    <img
+                                        id="exportPreview"
+                                        src=""
+                                        alt="Final cropped image preview"
+                                    >
+
+                                </div>
+
+
+                                <!-- =================================================
+                                    EXPORT SETTINGS
+                                ================================================== -->
+
+                                <div class="export-settings-grid">
+
+                                    <div class="setting-item">
+
+                                        <label for="exportFormat">
+                                            Format
+                                        </label>
+
+                                        <select
+                                            id="exportFormat"
+                                        >
+
+                                            <option value="image/jpeg">
+                                                JPEG
+                                            </option>
+
+                                            <option value="image/png">
+                                                PNG
+                                            </option>
+
+                                            <option value="image/webp">
+                                                WEBP
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="setting-item">
+
+                                        <label for="exportQuality">
+                                            Quality
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            id="exportQuality"
+                                            min="10"
+                                            max="100"
+                                            step="1"
+                                            value="92"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- =================================================
+                                    EXPORT INFORMATION
+                                ================================================== -->
+
+                                <div
+                                    id="exportInformation"
+                                    class="export-information"
+                                >
+
+                                    <div>
+
+                                        <span>
+                                            Output
+                                        </span>
+
+                                        <strong id="exportDimensions">
+                                            -
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span>
+                                            Format
+                                        </span>
+
+                                        <strong id="exportFormatLabel">
+                                            -
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span>
+                                            File Size
+                                        </span>
+
+                                        <strong id="exportFileSize">
+                                            -
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- =================================================
+                                    GENERATE IMAGE
+                                ================================================== -->
+
+                                <button
+                                    type="button"
+                                    id="generateImageButton"
+                                    class="button button-success button-full"
+                                >
+                                    Generate Final Image
+                                </button>
+
+
+                                <!-- =================================================
+                                    DOWNLOAD
+                                ================================================== -->
+
+                                <button
+                                    type="button"
+                                    id="downloadImageButton"
+                                    class="button button-primary button-full"
+                                    disabled
+                                >
+                                    Download Image
+                                </button>
+
+                            </div>
 
                     </div>
-                </div>
-            </div>
 
-            <section class="face-result-card" id="faceResultCard" hidden>
-                <div class="face-result-header">
-                    <div>
-                        <h3>
-                            Face Detection Result
-                        </h3>
-                        <p
-                            id="faceDetectionSummary"
-                        >
-                            No detection performed yet.
-                        </p>
 
-                    </div>
+                    <!-- =========================================
+                         RESET
+                    ========================================== -->
+
+                    <button
+                        type="button"
+                        id="resetButton"
+                        class="button button-secondary button-full"
+                    >
+                        Reset
+                    </button>
 
                 </div>
-                <div class="face-list" id="faceList"></div>
-        </section>
-
-
-            <!-- =====================================================
-                 NEXT STEP PLACEHOLDER
-            ====================================================== -->
-
-            <div class="next-step-card">
-
-                <div>
-
-                    <h3>
-                        Next Step: Face Detection
-                    </h3>
-
-                    <p>
-                        Your image is ready for face detection.
-                    </p>
-
-                </div>
-
-                <button
-                    type="button"
-                    class="primary-button"
-                    id="detectFaceButton"
-                    disabled
-                >
-
-                    Detect Face
-
-                </button>
 
             </div>
 
@@ -383,10 +727,35 @@
     </main>
 
 
-    <!-- <script src="assets/js/config.js"></script>
-    <script src="assets/js/app.js"></script> -->
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
 
-    <script type="module" src="assets/js/app.js"></script>
+    <footer class="app-footer">
+
+        <p>
+            FaceVision · Client-side face detection
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- IMPORTANT:
+     Only app.js is loaded.
+     app.js imports all other JavaScript modules.
+-->
+     <!-- Phase 4: Cropper.js library -->
+<script
+    src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"
+    integrity="sha384-jrOgQzBlDeUNdmQn3rUt/PZD+pdcRBdWd/HWRqRo+n2OR2QtGyjSaJC0GiCeH+ir"
+    crossorigin="anonymous"
+></script>
+<!-- Warns when opened as file:// (module scripts cannot run there) -->
+<script src="assets/js/environment-check.js"></script>
+<!-- Application entry point -->
+<script type="module" src="assets/js/app.js"></script>                                                                                      
 
 </body>
 

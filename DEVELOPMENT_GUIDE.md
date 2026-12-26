@@ -1,3 +1,12 @@
+https://fengyuanchen.github.io/cropperjs/api/
+
+
+
+
+
+
+
+
 # Face Crop Tool - Development Guide
 
 ## 1. Project Overview
