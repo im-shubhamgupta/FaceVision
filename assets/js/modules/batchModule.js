@@ -1,7 +1,6 @@
 'use strict';
 
 import { APP_CONFIG } from '../config.js';
-import { SmartCropEngine } from '../SmartCropEngine.js';
 import { createZip } from '../utils/zipBuilder.js';
 
 
@@ -11,10 +10,10 @@ import { createZip } from '../utils/zipBuilder.js';
  * ============================================================
  *
  * Crops many images with the same preset and exports a ZIP.
- * Per image: validate -> detect -> largest face -> auto straighten
- * (if tilted) -> smart crop -> export.
+ * Each image goes through FaceCropPipeline (validate -> detect ->
+ * largest face -> auto straighten -> smart crop -> export).
  * Images are processed one by one to keep memory low.
- * Independent from the single-image flow (own crop engine).
+ * Independent from the single-image crop settings.
  *
  * These methods are mixed into FaceCropApp (see app.js),
  * so `this` is the app: use this.state and this.elements.
@@ -107,20 +106,12 @@ export const BatchModule = {
         }
 
 
-        const preset =
-            APP_CONFIG.smartCrop.presets[this.elements.batchPreset.value];
-
-        if (!preset) {
-            return;
-        }
-
-
-        // Own engine copy: batch settings never change the single-image crop.
-        const settings = {
-            preset,
-            engine: new SmartCropEngine({ ...APP_CONFIG.smartCrop, ...preset }),
+        // Pipeline options (see FaceCropPipeline.process).
+        const options = {
+            preset: this.elements.batchPreset.value,
             format: this.elements.batchFormat.value,
-            quality: Number(this.elements.batchQuality.value) / 100
+            quality: Number(this.elements.batchQuality.value) / 100,
+            straighten: true
         };
 
 
@@ -135,8 +126,10 @@ export const BatchModule = {
                 `Processing ${index + 1} / ${files.length}: ${files[index].name}`;
 
 
-            const result =
-                await this.processBatchFile(files[index], settings);
+            const result = {
+                fileName: files[index].name,
+                ...await this.state.cropPipeline.process(files[index], options)
+            };
 
             this.state.batch.results.push(result);
 
@@ -158,242 +151,6 @@ export const BatchModule = {
 
         this.elements.batchDownloadButton.disabled =
             doneCount === 0;
-    },
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | PROCESS ONE BATCH FILE
-    |--------------------------------------------------------------------------
-    |
-    | Never throws: always returns a result object
-    | { fileName, status: done | no-face | error, message, ... }.
-    */
-
-    async processBatchFile(file, settings) {
-
-        const result = {
-            fileName: file.name,
-            status: 'error',
-            message: ''
-        };
-
-        const objectUrls = [];
-
-
-        try {
-
-            const validation =
-                this.validateFile(file);
-
-            if (!validation.valid) {
-
-                result.message = validation.message;
-
-                return result;
-            }
-
-
-            let image =
-                await this.loadImageFromBlob(file, objectUrls);
-
-
-            const { minimumWidth, minimumHeight } =
-                APP_CONFIG.upload;
-
-            if (image.naturalWidth < minimumWidth || image.naturalHeight < minimumHeight) {
-
-                result.message = `Too small (minimum ${minimumWidth} × ${minimumHeight}px).`;
-
-                return result;
-            }
-
-
-            const faces =
-                await this.state.faceDetector.detect(image);
-
-            if (!faces.length) {
-
-                result.status = 'no-face';
-                result.message = 'No face detected.';
-
-                return result;
-            }
-
-
-            // Largest face = main person.
-            let face = faces.reduce(
-                (largest, item) =>
-                    item.boundingBox.width * item.boundingBox.height >
-                    largest.boundingBox.width * largest.boundingBox.height
-                        ? item
-                        : largest
-            );
-
-            result.faceCount = faces.length;
-
-
-            const straightened =
-                await this.straightenForBatch(image, face, file.type, objectUrls);
-
-            if (straightened) {
-
-                image = straightened.image;
-                face = straightened.face;
-                result.straightenedAngle = straightened.angle;
-            }
-
-
-            const crop = this.clampCropToImage(
-                settings.engine.calculate(
-                    face,
-                    { width: image.naturalWidth, height: image.naturalHeight }
-                ),
-                image.naturalWidth,
-                image.naturalHeight
-            );
-
-
-            const exported =
-                await this.state.imageExporter.export(
-                    image,
-                    crop,
-                    settings.preset.outputWidth,
-                    settings.preset.outputHeight,
-                    settings.format,
-                    settings.quality
-                );
-
-
-            result.status = 'done';
-            result.blob = exported.blob;
-            result.url = exported.url;
-            result.format = exported.format;
-            result.isUpscaled =
-                crop.width < settings.preset.outputWidth ||
-                crop.height < settings.preset.outputHeight;
-
-            return result;
-
-        } catch (error) {
-
-            console.error(
-                'Batch image failed:',
-                { file: file.name, message: error.message }
-            );
-
-            // userMessage = safe text we wrote; anything else stays generic.
-            result.message = error.userMessage || 'Could not be processed.';
-
-            return result;
-
-        } finally {
-
-            // Source images are no longer needed; keep only the output URL.
-            objectUrls.forEach((url) => URL.revokeObjectURL(url));
-        }
-    },
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | STRAIGHTEN FOR BATCH
-    |--------------------------------------------------------------------------
-    |
-    | Returns { image, face, angle } or null when not needed / not possible.
-    */
-
-    async straightenForBatch(image, face, mimeType, objectUrls) {
-
-        const aligner = this.state.faceAligner;
-        const detector = this.state.faceDetector;
-
-        const measuredAngle = aligner.getTiltAngle(face);
-
-
-        if (!aligner.needsStraighten(measuredAngle)) {
-            return null;
-        }
-
-
-        const angle =
-            await aligner.refineAngle(
-                image,
-                face,
-                measuredAngle,
-                (canvas) => detector.detectSingle(canvas)
-            );
-
-        const rotated =
-            await aligner.rotateImage(image, angle, mimeType);
-
-        const expectedCenter =
-            aligner.mapPoint(
-                aligner.getFaceCenter(face),
-                angle,
-                image.naturalWidth,
-                image.naturalHeight,
-                rotated.width,
-                rotated.height
-            );
-
-
-        const rotatedImage =
-            await this.loadImageFromBlob(rotated.blob, objectUrls);
-
-        const sameFace =
-            aligner.findNearestFace(
-                await detector.detect(rotatedImage),
-                expectedCenter
-            );
-
-
-        // Face lost after rotation: keep the original image.
-        if (!sameFace) {
-            return null;
-        }
-
-
-        return { image: rotatedImage, face: sameFace, angle };
-    },
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | LOAD IMAGE FROM BLOB
-    |--------------------------------------------------------------------------
-    |
-    | Throws when the file is not a readable image.
-    | Object URL is added to objectUrls so the caller can revoke it.
-    */
-
-    async loadImageFromBlob(blob, objectUrls) {
-
-        const url = URL.createObjectURL(blob);
-
-        objectUrls.push(url);
-
-
-        const image = new Image();
-
-        image.src = url;
-
-
-        try {
-
-            await image.decode();
-
-        } catch (error) {
-
-            const readError = new Error('Image decode failed.');
-
-            readError.userMessage = 'The image could not be read. The file may be damaged.';
-
-            throw readError;
-        }
-
-
-        return image;
     },
 
 

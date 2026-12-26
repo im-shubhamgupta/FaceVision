@@ -5,6 +5,7 @@ import { FaceDetectionService } from './FaceDetector.js';
 import { SmartCropEngine } from './SmartCropEngine.js';
 import { ImageExporter } from './ImageExporter.js';
 import { FaceAligner } from './FaceAligner.js';
+import { FaceCropPipeline } from './FaceCropPipeline.js';
 import { FormatHelpers } from './utils/formatHelpers.js';
 import { DomElementsModule } from './modules/domElements.js';
 import { UploadModule } from './modules/uploadModule.js';
@@ -16,6 +17,7 @@ import { ResetModule } from './modules/resetModule.js';
 import { CropPresetModule } from './modules/cropPresetModule.js';
 import { StraightenModule } from './modules/straightenModule.js';
 import { BatchModule } from './modules/batchModule.js';
+import { TabsModule } from './modules/tabsModule.js';
 
 
 /**
@@ -80,6 +82,9 @@ const FaceCropApp = {
         */
         faceAligner: null,
 
+        // Phase 4: automatic flow shared by batch and the public API.
+        cropPipeline: null,
+
         // Angle used for the last straighten (null = not straightened).
         straightenedAngle: null,
 
@@ -119,6 +124,8 @@ const FaceCropApp = {
         this.initializeCropPresets();
 
         this.initializeBatch();
+
+        this.initializeTabs();
     },
 
 
@@ -150,6 +157,15 @@ const FaceCropApp = {
             new FaceAligner(
                 APP_CONFIG.faceAlignment
             );
+
+
+        // Shares the same detector, so the model loads only once.
+        this.state.cropPipeline =
+            new FaceCropPipeline({
+                faceDetector: this.state.faceDetector,
+                faceAligner: this.state.faceAligner,
+                imageExporter: this.state.imageExporter
+            });
     },
 
 
@@ -302,6 +318,30 @@ const FaceCropApp = {
                 this.applyCropPreset(this.elements.cropPreset.value);
             }
         );
+
+
+        /*
+        | Phase 4: tabs
+        */
+        this.elements.tabButtons.forEach((button) => {
+
+            button.addEventListener(
+                'click',
+                () => {
+
+                    this.switchTab(button.dataset.tab);
+                }
+            );
+
+
+            button.addEventListener(
+                'keydown',
+                (event) => {
+
+                    this.handleTabKeydown(event);
+                }
+            );
+        });
 
 
         /*
@@ -535,7 +575,8 @@ Object.assign(
     ResetModule,
     CropPresetModule,
     StraightenModule,
-    BatchModule
+    BatchModule,
+    TabsModule
 );
 
 /*

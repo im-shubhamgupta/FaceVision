@@ -1,0 +1,9 @@
+{
+    "name": "face-crop-tool",
+    "private": true,
+    "description": "FaceVision: browser face detection and smart crop tool",
+    "type": "module",
+    "scripts": {
+        "test": "node --test tests/"
+    }
+}

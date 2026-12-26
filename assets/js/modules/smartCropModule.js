@@ -1,5 +1,8 @@
 'use strict';
 
+import { clampCropInsideImage } from '../utils/cropUtils.js';
+
+
 /**
  * ============================================================
  * SMART CROP
@@ -360,24 +363,7 @@ export const SmartCropModule = {
 
     clampCropToImage(crop, imageWidth, imageHeight) {
 
-        const x =
-            Math.min(Math.max(0, Math.round(crop.x)), imageWidth - 1);
-
-        const y =
-            Math.min(Math.max(0, Math.round(crop.y)), imageHeight - 1);
-
-
-        return {
-
-            x,
-
-            y,
-
-            width:
-                Math.max(1, Math.min(Math.round(crop.width), imageWidth - x)),
-
-            height:
-                Math.max(1, Math.min(Math.round(crop.height), imageHeight - y))
-        };
+        // Shared logic: utils/cropUtils.js
+        return clampCropInsideImage(crop, imageWidth, imageHeight);
     },
 };

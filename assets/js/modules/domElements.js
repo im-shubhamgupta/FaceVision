@@ -112,6 +112,16 @@ export const DomElementsModule = {
                 document.getElementById('smartCropSettings'),
 
             /*
+            | Phase 4: tabs (data-* selectors, not CSS classes)
+            */
+            tabButtons:
+                Array.from(document.querySelectorAll('[data-tab]')),
+
+            tabPanels:
+                Array.from(document.querySelectorAll('[data-tab-panel]')),
+
+
+            /*
             | Phase 3: batch processing
             */
             batchFileInput:

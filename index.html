@@ -57,6 +57,64 @@
     <main class="app-main">
 
         <!-- =====================================================
+             PHASE 4: TABS
+        ====================================================== -->
+
+        <nav
+            class="app-tabs"
+            role="tablist"
+            aria-label="Tool sections"
+        >
+
+            <button
+                type="button"
+                id="tabButtonSingle"
+                class="app-tab"
+                role="tab"
+                data-tab="single"
+                aria-controls="tabPanelSingle"
+            >
+                Single Image
+            </button>
+
+            <button
+                type="button"
+                id="tabButtonBatch"
+                class="app-tab"
+                role="tab"
+                data-tab="batch"
+                aria-controls="tabPanelBatch"
+            >
+                Batch Processing
+            </button>
+
+            <button
+                type="button"
+                id="tabButtonGuide"
+                class="app-tab"
+                role="tab"
+                data-tab="guide"
+                aria-controls="tabPanelGuide"
+            >
+                Features &amp; Guide
+            </button>
+
+        </nav>
+
+
+        <!-- =====================================================
+             TAB: SINGLE IMAGE
+        ====================================================== -->
+
+        <div
+            id="tabPanelSingle"
+            class="tab-panel"
+            role="tabpanel"
+            data-tab-panel="single"
+            aria-labelledby="tabButtonSingle"
+        >
+
+        <!-- =====================================================
              UPLOAD SECTION
         ====================================================== -->
 
@@ -774,10 +832,21 @@
 
         </section>
 
+        </div>
+
 
         <!-- =====================================================
-             PHASE 3: BATCH PROCESSING
+             TAB: BATCH PROCESSING (Phase 3)
         ====================================================== -->
+
+        <div
+            id="tabPanelBatch"
+            class="tab-panel"
+            role="tabpanel"
+            data-tab-panel="batch"
+            aria-labelledby="tabButtonBatch"
+            hidden
+        >
 
         <section
             id="batchSection"
@@ -907,6 +976,154 @@
             ></div>
 
         </section>
+
+        </div>
+
+
+        <!-- =====================================================
+             TAB: FEATURES & GUIDE
+        ====================================================== -->
+
+        <div
+            id="tabPanelGuide"
+            class="tab-panel"
+            role="tabpanel"
+            data-tab-panel="guide"
+            aria-labelledby="tabButtonGuide"
+            hidden
+        >
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>What FaceVision does</h2>
+
+                <p>
+                    Upload any photo, FaceVision finds the faces and creates a clean, consistent profile image. Everything runs in your browser.
+                </p>
+
+            </div>
+
+
+            <div class="guide-grid">
+
+                <div class="guide-item">
+                    <h3>Face detection</h3>
+                    <p>Finds every face, also small faces in group photos. Shows a box and confidence for each face.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Choose a face</h3>
+                    <p>Click a face box or a face in the list to pick the person you want to crop.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Smart auto crop</h3>
+                    <p>Places the face in the right position with natural space for hair, chin and shoulders.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Crop presets</h3>
+                    <p>Profile 4:5, Avatar 1:1, Portrait 3:4, Social 4:5, Passport India 35 × 45 mm or your own size.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Straighten face</h3>
+                    <p>Measures head tilt from the eyes and rotates the photo so the eyes are level.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Manual adjustment</h3>
+                    <p>Drag, resize or zoom the crop area if you want a different framing.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Export</h3>
+                    <p>Download as JPEG, PNG or WEBP with your chosen quality and size.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Batch processing</h3>
+                    <p>Crop up to 50 photos at once with one preset and download them all as a ZIP file.</p>
+                </div>
+
+                <div class="guide-item">
+                    <h3>Quality checks</h3>
+                    <p>Warns about unsupported, damaged, too small or low-resolution images and photos without a face.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>How to use</h2>
+
+            </div>
+
+
+            <div class="guide-columns">
+
+                <div>
+
+                    <h3 class="guide-heading">Single image</h3>
+
+                    <ol class="guide-steps">
+                        <li>Drop a JPG, PNG or WEBP photo, or click <strong>Browse Image</strong>.</li>
+                        <li>Click <strong>Detect Faces</strong> and pick the face you want.</li>
+                        <li>Choose a <strong>Preset</strong>. If the face is tilted, click <strong>Straighten Face</strong>.</li>
+                        <li>Click <strong>Auto Crop Selected Face</strong>. Optionally use <strong>Enable Manual Crop</strong>.</li>
+                        <li>Choose format and quality, click <strong>Generate Final Image</strong>, then <strong>Download</strong>.</li>
+                    </ol>
+
+                </div>
+
+                <div>
+
+                    <h3 class="guide-heading">Batch</h3>
+
+                    <ol class="guide-steps">
+                        <li>Open the <strong>Batch Processing</strong> tab.</li>
+                        <li>Choose preset, format and quality.</li>
+                        <li>Click <strong>Select Images</strong> (up to 50).</li>
+                        <li>Click <strong>Process Images</strong> and check each result.</li>
+                        <li>Click <strong>Download ZIP</strong>.</li>
+                    </ol>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>Tips &amp; limits</h2>
+
+            </div>
+
+
+            <ul class="guide-list">
+                <li><strong>Privacy:</strong> photos are not uploaded to any server. Only the detection model is downloaded from the internet once.</li>
+                <li><strong>Best results:</strong> a clear, front-facing photo with good light.</li>
+                <li><strong>Group photos:</strong> in batch mode the largest face is used. Results with more faces are marked so you can check them.</li>
+                <li><strong>Low resolution:</strong> if the face is small in the photo, the output may look blurry. Use a bigger photo or a smaller output size.</li>
+                <li><strong>Straighten:</strong> works for tilts between 2° and 45°. Batch mode straightens automatically.</li>
+                <li><strong>Limits:</strong> JPG, PNG, WEBP · up to 10 MB · at least 200 × 200 px.</li>
+                <li><strong>Passport:</strong> the preset sets size and framing only. Check background colour and official rules yourself.</li>
+            </ul>
+
+        </section>
+
+        </div>
 
     </main>
 

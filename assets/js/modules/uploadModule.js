@@ -1,6 +1,6 @@
 'use strict';
 
-import { APP_CONFIG } from '../config.js';
+import { validateImageFile, validateImageSize } from '../utils/imageValidation.js';
 
 
 /**
@@ -94,13 +94,13 @@ export const UploadModule = {
                 /*
                 | Minimum dimension check needs the loaded image.
                 */
-                if (
-                    image.naturalWidth < APP_CONFIG.upload.minimumWidth ||
-                    image.naturalHeight < APP_CONFIG.upload.minimumHeight
-                ) {
+                const sizeCheck =
+                    validateImageSize(image.naturalWidth, image.naturalHeight);
+
+                if (!sizeCheck.valid) {
 
                     this.showError(
-                        `Image is too small. Minimum size is ${APP_CONFIG.upload.minimumWidth} × ${APP_CONFIG.upload.minimumHeight}px.`
+                        sizeCheck.message
                     );
 
                     this.resetApplication(false);
@@ -137,44 +137,8 @@ export const UploadModule = {
 
     validateFile(file) {
 
-        if (!file) {
-
-            return {
-                valid: false,
-                message: 'Please select an image.'
-            };
-        }
-
-
-        if (
-            !APP_CONFIG.upload.supportedTypes
-                .includes(file.type)
-        ) {
-
-            return {
-                valid: false,
-                message:
-                    'Unsupported file type. Please use JPG, PNG or WEBP.'
-            };
-        }
-
-
-        if (
-            file.size >
-            APP_CONFIG.upload.maxFileSize
-        ) {
-
-            return {
-                valid: false,
-                message:
-                    `File size must be less than ${this.formatFileSize(APP_CONFIG.upload.maxFileSize)}.`
-            };
-        }
-
-
-        return {
-            valid: true
-        };
+        // Shared rules: utils/imageValidation.js
+        return validateImageFile(file);
     },
 
 
