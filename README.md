@@ -4,6 +4,8 @@ A browser tool that finds faces in a photo and creates a clean, consistent profi
 Everything runs **in the browser**: photos are never uploaded to a server.
 
 > Users can also open the **Features & Guide** tab inside the tool for a short, non-technical overview.
+>
+> Technologies, dependencies, versions and licenses: see **[TECH_STACK.md](TECH_STACK.md)**.
 
 ---
 
@@ -220,6 +222,8 @@ Not covered by unit tests (need a real browser + model): MediaPipe detection, ca
 ---
 
 ## Dependencies
+
+Full details (browser features, algorithms, licenses, network calls): **[TECH_STACK.md](TECH_STACK.md)**.
 
 | Library | Version | Loaded from |
 |---|---|---|
