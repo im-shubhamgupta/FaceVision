@@ -120,9 +120,48 @@ export class FaceDetectionService {
             );
         });
 
-        return this.mergeDetections(detections)
+        return this.removeWeakSmallFaces(this.mergeDetections(detections))
             .slice(0, APP_CONFIG.faceDetection.maxFaces)
             .map((face, index) => ({ ...face, id: index }));
+    }
+
+    /**
+     * Single-pass detection (no tiles) on an image or canvas.
+     * Used for quick checks, e.g. re-measuring tilt after rotation.
+     *
+     * Output: faces in source pixels (same shape as detect()).
+     */
+    async detectSingle(source) {
+
+        await this.initialize();
+
+        return this.detectInTile(source, {
+            x: 0,
+            y: 0,
+            width: source.naturalWidth || source.width,
+            height: source.naturalHeight || source.height
+        });
+    }
+
+    /**
+     * Drop likely false positives: low confidence AND
+     * much smaller than the largest face in the image.
+     */
+    removeWeakSmallFaces(faces) {
+
+        const { weakFaceConfidence, weakFaceRelativeSize } =
+            APP_CONFIG.faceDetection.tiling;
+
+        const largestSize = Math.max(
+            0,
+            ...faces.map((face) => face.boundingBox.width)
+        );
+
+        return faces.filter(
+            (face) =>
+                face.confidence >= weakFaceConfidence ||
+                face.boundingBox.width >= largestSize * weakFaceRelativeSize
+        );
     }
 
     /**

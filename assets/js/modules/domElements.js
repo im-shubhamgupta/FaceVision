@@ -111,6 +111,54 @@ export const DomElementsModule = {
             smartCropSettings:
                 document.getElementById('smartCropSettings'),
 
+            /*
+            | Phase 3: batch processing
+            */
+            batchFileInput:
+                document.getElementById('batchFileInput'),
+
+            batchPreset:
+                document.getElementById('batchPreset'),
+
+            batchFormat:
+                document.getElementById('batchFormat'),
+
+            batchQuality:
+                document.getElementById('batchQuality'),
+
+            batchSelectButton:
+                document.getElementById('batchSelectButton'),
+
+            batchProcessButton:
+                document.getElementById('batchProcessButton'),
+
+            batchDownloadButton:
+                document.getElementById('batchDownloadButton'),
+
+            batchClearButton:
+                document.getElementById('batchClearButton'),
+
+            batchStatus:
+                document.getElementById('batchStatus'),
+
+            batchResults:
+                document.getElementById('batchResults'),
+
+            cropPreset:
+                document.getElementById('cropPreset'),
+
+            cropFacePosition:
+                document.getElementById('cropFacePosition'),
+
+            faceTiltPanel:
+                document.getElementById('faceTiltPanel'),
+
+            faceTiltInfo:
+                document.getElementById('faceTiltInfo'),
+
+            straightenFaceButton:
+                document.getElementById('straightenFaceButton'),
+
             cropOutputWidth:
                 document.getElementById('cropOutputWidth'),
 

@@ -375,6 +375,33 @@
                         </div>
 
 
+                        <!-- Phase 3: presets + face position (options filled from config.js) -->
+                        <div class="crop-settings-grid crop-preset-grid">
+
+                            <div class="setting-item">
+
+                                <label for="cropPreset">
+                                    Preset
+                                </label>
+
+                                <select id="cropPreset"></select>
+
+                            </div>
+
+
+                            <div class="setting-item">
+
+                                <label for="cropFacePosition">
+                                    Face Position
+                                </label>
+
+                                <select id="cropFacePosition"></select>
+
+                            </div>
+
+                        </div>
+
+
                         <div class="crop-settings-grid">
 
                             <div class="setting-item">
@@ -420,6 +447,29 @@
                             <strong id="cropTargetAspectRatio">
                                 0.80
                             </strong>
+
+                        </div>
+
+
+                        <!-- Phase 3: eye-based straighten -->
+                        <div
+                            id="faceTiltPanel"
+                            class="face-tilt-panel"
+                            hidden
+                        >
+
+                            <span id="faceTiltInfo">
+                                Tilt: -
+                            </span>
+
+                            <button
+                                type="button"
+                                id="straightenFaceButton"
+                                class="button button-secondary"
+                                disabled
+                            >
+                                Straighten Face
+                            </button>
 
                         </div>
 
@@ -721,6 +771,140 @@
                 </div>
 
             </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PHASE 3: BATCH PROCESSING
+        ====================================================== -->
+
+        <section
+            id="batchSection"
+            class="card"
+        >
+
+            <div class="section-header">
+
+                <h2>Batch Processing</h2>
+
+                <p>
+                    Crop many photos at once. The largest face in each photo is used and tilted faces are straightened automatically.
+                </p>
+
+            </div>
+
+
+            <input
+                type="file"
+                id="batchFileInput"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                hidden
+            >
+
+
+            <div class="batch-settings-grid">
+
+                <div class="setting-item">
+
+                    <label for="batchPreset">
+                        Preset
+                    </label>
+
+                    <select id="batchPreset"></select>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <label for="batchFormat">
+                        Format
+                    </label>
+
+                    <select id="batchFormat">
+                        <option value="image/jpeg">JPEG</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WEBP</option>
+                    </select>
+
+                </div>
+
+
+                <div class="setting-item">
+
+                    <label for="batchQuality">
+                        Quality
+                    </label>
+
+                    <input
+                        type="number"
+                        id="batchQuality"
+                        min="10"
+                        max="100"
+                        step="1"
+                        value="92"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="batch-actions">
+
+                <button
+                    type="button"
+                    id="batchSelectButton"
+                    class="button button-secondary"
+                >
+                    Select Images
+                </button>
+
+                <button
+                    type="button"
+                    id="batchProcessButton"
+                    class="button button-primary"
+                    disabled
+                >
+                    Process Images
+                </button>
+
+                <button
+                    type="button"
+                    id="batchDownloadButton"
+                    class="button button-success"
+                    disabled
+                >
+                    Download ZIP
+                </button>
+
+                <button
+                    type="button"
+                    id="batchClearButton"
+                    class="button button-secondary"
+                    disabled
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div
+                id="batchStatus"
+                class="crop-aspect-info"
+            >
+                No images selected.
+            </div>
+
+
+            <div
+                id="batchResults"
+                class="batch-results"
+                hidden
+            ></div>
 
         </section>
 

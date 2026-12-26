@@ -128,8 +128,12 @@ export class SmartCropEngine {
         let cropX =
             faceCenterX - (cropWidth / 2);
 
+        /*
+         * faceVerticalPosition: where the face center sits
+         * in the crop (0.5 = middle, 0.4 = higher, more body below).
+         */
         let cropY =
-            faceCenterY - (cropHeight / 2);
+            faceCenterY - (cropHeight * (this.config.faceVerticalPosition ?? 0.5));
 
         /*
          * Keep crop inside image boundaries.

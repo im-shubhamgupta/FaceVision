@@ -151,6 +151,10 @@ export const ResetModule = {
             true;
 
 
+        this.elements.faceTiltPanel.hidden =
+            true;
+
+
         this.elements.manualCropStatus.textContent =
             'Manual crop is not enabled.';
 
@@ -224,6 +228,14 @@ export const ResetModule = {
 
         this.state.manualCropEnabled =
             false;
+
+
+        this.state.straightenedAngle =
+            null;
+
+
+        this.elements.faceTiltPanel.hidden =
+            true;
 
 
         /*

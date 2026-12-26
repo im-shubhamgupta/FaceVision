@@ -425,6 +425,8 @@ export const FaceDetectionModule = {
                 </div>
             `;
 
+            this.updateTiltInfo();
+
             return;
         }
 
@@ -513,6 +515,10 @@ export const FaceDetectionModule = {
                 );
             }
         );
+
+
+        // Phase 3: tilt of the selected face.
+        this.updateTiltInfo();
     },
 
 

@@ -542,6 +542,42 @@ input {
     border-color: #2563eb;
 }
 
+/* Phase 3: preset / face position selects */
+.setting-item select {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    padding: 9px 10px;
+    background: #ffffff;
+    outline: none;
+}
+
+.setting-item select:focus {
+    border-color: #2563eb;
+}
+
+.crop-preset-grid {
+    margin-bottom: 10px;
+}
+
+/* Phase 3: tilt info + straighten button */
+.face-tilt-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 9px;
+    background: #f9fafb;
+    border-radius: 7px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.face-tilt-panel[hidden] {
+    display: none;
+}
+
 .crop-aspect-info {
     margin-top: 10px;
     padding: 9px;
@@ -809,4 +845,95 @@ input {
         grid-template-columns: 1fr;
     }
 
+}
+
+
+/* ============================================================
+   PHASE 3: BATCH PROCESSING
+============================================================ */
+
+.batch-settings-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+}
+
+.batch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.batch-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.batch-results[hidden] {
+    display: none;
+}
+
+.batch-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px;
+    background: #ffffff;
+}
+
+.batch-item-preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    background: #f9fafb;
+    border-radius: 6px;
+}
+
+.batch-item-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #f9fafb;
+    border-radius: 6px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.batch-item-name {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.batch-item-status {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.batch-status-done {
+    color: #15803d;
+}
+
+.batch-status-warning {
+    color: #c2410c;
+}
+
+.batch-status-error {
+    color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+
+    .batch-settings-grid {
+        grid-template-columns: 1fr;
+    }
 }

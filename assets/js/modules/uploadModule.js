@@ -61,6 +61,11 @@ export const UploadModule = {
             file;
 
 
+        // New upload: not straightened.
+        this.state.straightenedAngle =
+            null;
+
+
         this.state.imageUrl =
             URL.createObjectURL(file);
 

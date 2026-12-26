@@ -4,6 +4,7 @@ import { APP_CONFIG } from './config.js';
 import { FaceDetectionService } from './FaceDetector.js';
 import { SmartCropEngine } from './SmartCropEngine.js';
 import { ImageExporter } from './ImageExporter.js';
+import { FaceAligner } from './FaceAligner.js';
 import { FormatHelpers } from './utils/formatHelpers.js';
 import { DomElementsModule } from './modules/domElements.js';
 import { UploadModule } from './modules/uploadModule.js';
@@ -12,6 +13,9 @@ import { SmartCropModule } from './modules/smartCropModule.js';
 import { ManualCropModule } from './modules/manualCropModule.js';
 import { ExportModule } from './modules/exportModule.js';
 import { ResetModule } from './modules/resetModule.js';
+import { CropPresetModule } from './modules/cropPresetModule.js';
+import { StraightenModule } from './modules/straightenModule.js';
+import { BatchModule } from './modules/batchModule.js';
 
 
 /**
@@ -69,7 +73,22 @@ const FaceCropApp = {
         */
         imageExporter: null,
 
-        exportResult: null
+        exportResult: null,
+
+        /*
+        | Phase 3
+        */
+        faceAligner: null,
+
+        // Angle used for the last straighten (null = not straightened).
+        straightenedAngle: null,
+
+        // Batch processing: selected files and their results.
+        batch: {
+            files: [],
+            results: [],
+            isRunning: false
+        }
     },
 
 
@@ -96,7 +115,10 @@ const FaceCropApp = {
 
         this.bindEvents();
 
-        this.updateCropConfiguration();
+        // Applies the default preset and updates crop configuration.
+        this.initializeCropPresets();
+
+        this.initializeBatch();
     },
 
 
@@ -121,6 +143,12 @@ const FaceCropApp = {
         this.state.imageExporter =
             new ImageExporter(
                 APP_CONFIG.imageExport
+            );
+
+
+        this.state.faceAligner =
+            new FaceAligner(
+                APP_CONFIG.faceAlignment
             );
     },
 
@@ -265,11 +293,92 @@ const FaceCropApp = {
 
 
         /*
+        | Phase 3: preset and face position
+        */
+        this.elements.cropPreset.addEventListener(
+            'change',
+            () => {
+
+                this.applyCropPreset(this.elements.cropPreset.value);
+            }
+        );
+
+
+        /*
+        | Phase 3: batch processing
+        */
+        this.elements.batchSelectButton.addEventListener(
+            'click',
+            () => {
+
+                this.elements.batchFileInput.click();
+            }
+        );
+
+
+        this.elements.batchFileInput.addEventListener(
+            'change',
+            (event) => {
+
+                this.selectBatchFiles(event.target.files);
+            }
+        );
+
+
+        this.elements.batchProcessButton.addEventListener(
+            'click',
+            () => {
+
+                this.processBatch();
+            }
+        );
+
+
+        this.elements.batchDownloadButton.addEventListener(
+            'click',
+            () => {
+
+                this.downloadBatchZip();
+            }
+        );
+
+
+        this.elements.batchClearButton.addEventListener(
+            'click',
+            () => {
+
+                this.clearBatch();
+            }
+        );
+
+
+        this.elements.straightenFaceButton.addEventListener(
+            'click',
+            () => {
+
+                this.straightenFace();
+            }
+        );
+
+
+        this.elements.cropFacePosition.addEventListener(
+            'change',
+            () => {
+
+                this.updateFacePosition();
+            }
+        );
+
+
+        /*
         | Output width
+        | Typing a size by hand switches the preset to "Custom".
         */
         this.elements.cropOutputWidth.addEventListener(
             'input',
             () => {
+
+                this.elements.cropPreset.value = 'custom';
 
                 this.updateCropConfiguration();
             }
@@ -282,6 +391,8 @@ const FaceCropApp = {
         this.elements.cropOutputHeight.addEventListener(
             'input',
             () => {
+
+                this.elements.cropPreset.value = 'custom';
 
                 this.updateCropConfiguration();
             }
@@ -421,7 +532,10 @@ Object.assign(
     SmartCropModule,
     ManualCropModule,
     ExportModule,
-    ResetModule
+    ResetModule,
+    CropPresetModule,
+    StraightenModule,
+    BatchModule
 );
 
 /*
